@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Valentinskalender – Februar 2026 ❤️</title>
+  <style>
+    :root{
+      --bg1:#fff0f6;
+      --bg2:#ffe3ec;
+      --card:#ffffffcc;
+      --ink:#3a0a1a;
+      --rose:#ff4d88;
+      --red:#ff2e2e;
+      --shadow: 0 10px 30px rgba(0,0,0,.12);
+      --radius: 18px;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 800px at 10% 0%, #ffd1e3 0%, transparent 60%),
+        radial-gradient(1000px 700px at 90% 10%, #ffc2d7 0%, transparent 55%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+
+    /* floating hearts */
+    .hearts{
+      position:fixed; inset:0;
+      pointer-events:none;
+      z-index:0;
+      overflow:hidden;
+    }
+    .heart{
+      position:absolute;
+      font-size:18px;
+      opacity:.22;
+      animation: floatUp linear infinite;
+      filter: drop-shadow(0 6px 10px rgba(255, 0, 90, .18));
+    }
+    @keyframes floatUp{
+      from{ transform: translateY(110vh) translateX(0) rotate(0deg); }
+      to  { transform: translateY(-15vh) translateX(40px) rotate(18deg); }
+    }
+
+    header{
+      position:relative;
+      z-index:1;
+      padding: 22px 18px 10px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .titleCard{
+      background:var(--card);
+      border: 1px solid rgba(255, 77, 136, .25);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      padding: 16px 16px 14px;
+      backdrop-filter: blur(6px);
+    }
+    h1{
+      margin:0 0 6px;
+      font-size: clamp(20px, 3.6vw, 28px);
+      line-height:1.15;
+    }
+    .sub{
+      margin:0;
+      opacity:.85;
+      font-size: 14px;
+    }
+    .row{
+      margin-top:12px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .pill{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding:10px 12px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid rgba(255, 77, 136, .25);
+      box-shadow: 0 6px 18px rgba(0,0,0,.08);
+      font-size: 13px;
+      white-space:nowrap;
+    }
+    .pill b{ color: #b1003a; }
+    .pill button{
+      border:none;
+      background: linear-gradient(135deg, var(--rose), var(--red));
+      color:white;
+      padding:8px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor:pointer;
+    }
+    .pill button:active{ transform: translateY(1px); }
+
+    main{
+      position:relative;
+      z-index:1;
+      max-width:980px;
+      margin: 10px auto 40px;
+      padding: 0 18px 18px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 520px){
+      .grid{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 360px){
+      .grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .door{
+      position:relative;
+      border:none;
+      border-radius: 16px;
+      padding: 14px 10px;
+      min-height: 78px;
+      background: linear-gradient(160deg, #fff, #ffe9f1);
+      box-shadow: 0 10px 24px rgba(0,0,0,.10);
+      cursor:pointer;
+      display:flex;
+      flex-direction:column;
+      align-items:flex-start;
+      justify-content:space-between;
+      overflow:hidden;
+    }
+    .door:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(240px 140px at 20% 20%, rgba(255,77,136,.35), transparent 60%),
+                  radial-gradient(240px 140px at 80% 30%, rgba(255,46,46,.20), transparent 60%);
+      opacity:.9;
+      z-index:0;
+    }
+    .door > *{ position:relative; z-index:1; }
+
+    .num{
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: .2px;
+    }
+    .small{
+      font-size: 12px;
+      opacity:.85;
+      display:flex;
+      gap:6px;
+      align-items:center;
+    }
+
+    .lock{
+      opacity:.9;
+      font-weight:700;
+    }
+
+    .door.locked{
+      cursor:not-allowed;
+      filter: grayscale(.2);
+      opacity:.78;
+    }
+
+    .badge{
+      margin-left:auto;
+      font-size: 16px;
+      line-height:1;
+    }
+
+    /* modal */
+    .overlay{
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding: 18px;
+      background: rgba(20,0,10,.45);
+      z-index: 50;
+    }
+    .overlay.show{ display:flex; }
+    .modal{
+      width:min(560px, 100%);
+      background: #fff;
+      border-radius: 22px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.25);
+      overflow:hidden;
+      border: 1px solid rgba(255,77,136,.25);
+    }
+    .modalHead{
+      padding: 14px 16px;
+      background: linear-gradient(135deg, #ffe0ee, #ffd1dc);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .modalHead h2{
+      margin:0;
+      font-size: 16px;
+    }
+    .closeBtn{
+      border:none;
+      background: white;
+      border-radius: 999px;
+      padding: 8px 12px;
+      cursor:pointer;
+      font-weight: 800;
+    }
+    .modalBody{
+      padding: 16px;
+      line-height: 1.5;
+      font-size: 16px;
+      white-space: pre-wrap;
+    }
+    .modalFoot{
+      padding: 0 16px 16px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:space-between;
+      align-items:center;
+      opacity:.9;
+      font-size: 12px;
+    }
+    .copyBtn{
+      border:none;
+      cursor:pointer;
+      font-weight:800;
+      color:white;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--rose), var(--red));
+    }
+
+    .hint{
+      margin-top: 12px;
+      font-size: 12px;
+      opacity:.8;
+    }
+    .hint code{
+      background: rgba(255,77,136,.12);
+      padding: 2px 6px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,77,136,.18);
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+
+  <header>
+    <div class="titleCard">
+      <h1>Valentinskalender ❤️ Februar 2026</h1>
+      <p class="sub">Jeden Tag ein Türchen – nur ab dem jeweiligen Datum zu öffnen.</p>
+      <div class="row">
+        <div class="pill">Heute ist: <b id="todayLabel"></b> <span aria-hidden="true">💗</span></div>
+        <div class="pill">
+          <span>Testmodus (zum Vorab-Anschauen):</span>
+          <button id="toggleTest" type="button">AUS</button>
+        </div>
+      </div>
+      <div class="hint">
+        Nachrichten ändern: Im Code nach <code>const messages</code> suchen und Text anpassen. 🙂
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid" id="grid" aria-label="Kalender Türchen"></div>
+  </main>
+
+  <!-- Modal -->
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modalHead">
+        <h2 id="modalTitle">Türchen</h2>
+        <button class="closeBtn" id="closeBtn" type="button">Schliessen ✕</button>
+      </div>
+      <div class="modalBody" id="modalBody"></div>
+      <div class="modalFoot">
+        <span id="modalDateHint"></span>
+        <button class="copyBtn" id="copyBtn" type="button">Text kopieren 📋</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ========= 1) NACHRICHTEN HIER ANPASSEN =========
+    // 28 kurze Beispiel-Nachrichten (du kannst sie beliebig ersetzen)
+    const messages = [
+      "1. Februar 💌\nHeute startet unser kleiner Liebesmonat. Ich freu mich auf dich – jeden Tag ein bisschen mehr.",
+      "2. Februar 💗\nDu bist mein Lieblingsmensch. Punkt.",
+      "3. Februar 🌹\nKleiner Auftrag: Denk heute einmal daran, wie stolz ich auf dich bin.",
+      "4. Februar ✨\nDu machst mein Leben wärmer – auch wenn draussen Winter ist.",
+      "5. Februar 😘\nHeute gibt’s ein virtuelles Küsschen. (Oder zwei.)",
+      "6. Februar 🫶\nDanke, dass du mich so nimmst, wie ich bin.",
+      "7. Februar 🍓\nDate-Idee: Etwas Süsses essen & dabei über unsere nächsten Pläne träumen.",
+      "8. Februar 💞\nIch mag deine Art. Deine Stimme. Dein Lachen. Dich.",
+      "9. Februar 🌟\nWenn du heute zweifelst: Ich glaub an dich – immer.",
+      "10. Februar ❤️\nIch wünschte, ich könnte dich jetzt kurz drücken. Stell’s dir bitte vor – fest.",
+      "11. Februar 🥰\nIch liebe unsere kleinen Momente genauso wie die grossen.",
+      "12. Februar 💘\nHeute: Eine Sache, die ich an dir besonders bewundere… deine [hier einfügen].",
+      "13. Februar 🔥\nMorgen ist Valentinstag. Ich bin mega froh, dass es UNS gibt.",
+      "14. Februar 💝\nValentinstag!\nDu bist mein Zuhause im Menschenformat. Ich liebe dich.",
+      "15. Februar 🌈\nNach Valentinstag ist vor Valentinstag: Ich wähl dich – jeden Tag.",
+      "16. Februar ☕\nKleines Ritual: Trink heute was Warmes und denk kurz an mich.",
+      "17. Februar 🎵\nUnser Soundtrack: Welches Lied erinnert dich gerade an uns?",
+      "18. Februar 😄\nFun-Fact: Du bist der Grund, warum ich manchmal einfach so lächle.",
+      "19. Februar 🧠💓\nIch liebe auch dein Gehirn. Und dein Herz. Und… ja, alles.",
+      "20. Februar 🌙\nWenn du heute müde bist: Ich bin trotzdem stolz auf dich.",
+      "21. Februar 📸\nSchick mir später ein Foto von etwas, das dich heute happy macht.",
+      "22. Februar 🌸\nIch freue mich auf alle Abenteuer, die wir noch zusammen erleben.",
+      "23. Februar 🤍\nDu musst nicht perfekt sein – du bist genau richtig.",
+      "24. Februar 💬\nHeute eine Frage: Was war dein schönster Moment mit mir bisher?",
+      "25. Februar 🧁\nIch schulde dir was Süsses. Deal?",
+      "26. Februar 🧲\nDu ziehst mich an. Immer noch. Immer wieder.",
+      "27. Februar 🥳\nFast geschafft! Ich hoffe, du fühlst dich geliebt (weil: bist du!).",
+      "28. Februar 💖\nLetztes Türchen: Danke, dass du da bist.\nIch liebe dich – heute, morgen, immer."
+    ];
+
+    // ========= 2) DATUMS-LOGIK (Februar 2026) =========
+    const YEAR = 2026;
+    const MONTH_INDEX = 1; // Februar = 1 (0=Jan)
+
+    let testMode = false;
+
+    const grid = document.getElementById("grid");
+    const todayLabel = document.getElementById("todayLabel");
+    const toggleTest = document.getElementById("toggleTest");
+
+    const overlay = document.getElementById("overlay");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const modalDateHint = document.getElementById("modalDateHint");
+    const closeBtn = document.getElementById("closeBtn");
+    const copyBtn = document.getElementById("copyBtn");
+
+    const openedKey = "valentinskalender_opened_2026";
+    const opened = new Set(JSON.parse(localStorage.getItem(openedKey) || "[]"));
+
+    function pad2(n){ return String(n).padStart(2,"0"); }
+
+    function formatDate(d){
+      return d.toLocaleDateString("de-CH", { weekday:"long", year:"numeric", month:"long", day:"numeric" });
+    }
+
+    function today(){
+      const d = new Date();
+      // Nur Datum vergleichen (Zeit auf 00:00)
+      return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    }
+
+    function dayDate(day){
+      return new Date(YEAR, MONTH_INDEX, day);
+    }
+
+    function isUnlocked(day){
+      if (testMode) return true;
+      return today() >= dayDate(day);
+    }
+
+    function saveOpened(){
+      localStorage.setItem(openedKey, JSON.stringify([...opened]));
+    }
+
+    function updateTodayLabel(){
+      todayLabel.textContent = formatDate(new Date());
+    }
+
+    function render(){
+      grid.innerHTML = "";
+      for(let day=1; day<=28; day++){
+        const btn = document.createElement("button");
+        btn.className = "door";
+        btn.type = "button";
+
+        const unlocked = isUnlocked(day);
+        if(!unlocked) btn.classList.add("locked");
+
+        const num = document.createElement("div");
+        num.className = "num";
+        num.textContent = day;
+
+        const small = document.createElement("div");
+        small.className = "small";
+
+        const status = document.createElement("span");
+        status.className = "lock";
+        status.textContent = unlocked ? (opened.has(day) ? "geöffnet" : "bereit") : "gesperrt";
+
+        const badge = document.createElement("span");
+        badge.className = "badge";
+        badge.textContent = unlocked ? (opened.has(day) ? "💖" : "🎁") : "🔒";
+
+        small.appendChild(status);
+        small.appendChild(badge);
+
+        btn.appendChild(num);
+        btn.appendChild(small);
+
+        btn.addEventListener("click", () => {
+          if(!isUnlocked(day)) {
+            const d = dayDate(day);
+            alert("Dieses Türchen ist noch gesperrt ❤️\nEs öffnet am: " + formatDate(d));
+            return;
+          }
+          opened.add(day);
+          saveOpened();
+          openModal(day);
+          render();
+        });
+
+        grid.appendChild(btn);
+      }
+    }
+
+    function openModal(day){
+      modalTitle.textContent = `Türchen ${day} ❤️`;
+      modalBody.textContent = messages[day-1] || `Nachricht für den ${day}. Februar`;
+      modalDateHint.textContent = `Datum: ${formatDate(dayDate(day))}`;
+      overlay.classList.add("show");
+    }
+
+    function closeModal(){
+      overlay.classList.remove("show");
+    }
+
+    closeBtn.addEventListener("click", closeModal);
+    overlay.addEventListener("click", (e)=>{ if(e.target === overlay) closeModal(); });
+    window.addEventListener("keydown", (e)=>{ if(e.key === "Escape") closeModal(); });
+
+    copyBtn.addEventListener("click", async () => {
+      try{
+        await navigator.clipboard.writeText(modalBody.textContent);
+        copyBtn.textContent = "Kopiert ✅";
+        setTimeout(()=> copyBtn.textContent = "Text kopieren 📋", 1200);
+      }catch(err){
+        alert("Kopieren ging leider nicht in diesem Browser. Du kannst den Text manuell markieren.");
+      }
+    });
+
+    toggleTest.addEventListener("click", () => {
+      testMode = !testMode;
+      toggleTest.textContent = testMode ? "AN" : "AUS";
+      toggleTest.style.opacity = testMode ? "1" : "1";
+      render();
+    });
+
+    // ========= 3) Deko-Herzen generieren =========
+    function spawnHearts(){
+      const wrap = document.getElementById("hearts");
+      const hearts = ["💗","💖","💘","❤️","💞","💕"];
+      const count = 18;
+
+      for(let i=0;i<count;i++){
+        const s = document.createElement("div");
+        s.className = "heart";
+        s.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+        const left = Math.random()*100;
+        const size = 14 + Math.random()*22;
+        const dur = 10 + Math.random()*14;
+        const delay = Math.random()*-dur; // startet verteilt
+        s.style.left = left + "vw";
+        s.style.fontSize = size + "px";
+        s.style.animationDuration = dur + "s";
+        s.style.animationDelay = delay + "s";
+        s.style.opacity = (0.12 + Math.random()*0.22).toFixed(2);
+        wrap.appendChild(s);
+      }
+    }
+
+    updateTodayLabel();
+    spawnHearts();
+    render();
+  </script>
+</body>
+</html>
